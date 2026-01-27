@@ -112,7 +112,6 @@ def make_request(url):
 
 
 def periodic_request(url, interval, stop_event):
-    """Função genérica para realizar requisições periódicas para um site."""
     while not stop_event.is_set():
         logger.info(f"Monitorando {url}")
         make_request(url)
@@ -121,7 +120,6 @@ def periodic_request(url, interval, stop_event):
 
 
 def load_config_from_github():
-    """Carrega a configuração de domínios do GitHub."""
     try:
         logger.info(f"Carregando configuração do GitHub: {GITHUB_CONFIG_URL}")
         response = requests.get(GITHUB_CONFIG_URL, timeout=10)
@@ -130,7 +128,6 @@ def load_config_from_github():
         config = response.json()
         logger.info(f"Configuração carregada com sucesso. Versão: {config.get('version', 'N/A')}")
 
-        # Atualiza configurações do sistema
         if 'settings' in config:
             system_settings.update(config['settings'])
 
@@ -182,7 +179,6 @@ def start_monitoring_thread(url, interval):
 
 
 def update_monitored_sites_from_github():
-    """Atualiza a lista de sites monitorados a partir do GitHub."""
     domains = load_config_from_github()
 
     if not domains:
