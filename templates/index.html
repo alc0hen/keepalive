@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -24,7 +23,7 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1200px;
             width: 100%;
         }
 
@@ -40,14 +39,21 @@
             margin: 10px 0;
         }
 
-        .status-box, .logs-box {
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        .box {
             background: rgba(0, 0, 0, 0.8);
             border: 2px solid #FFD700;
             padding: 20px;
             margin: 20px 0;
+            border-radius: 8px;
         }
 
-        .status-header, .logs-header {
+        .box-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -56,7 +62,7 @@
             padding-bottom: 10px;
         }
 
-        .status-title, .logs-title {
+        .box-title {
             font-size: 1.5rem;
         }
 
@@ -84,28 +90,80 @@
             100% { opacity: 0.5; }
         }
 
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .info-card {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid #FFD700;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
         .sites-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 15px;
+            margin-top: 15px;
         }
 
         .site-card {
             border: 1px solid #FFD700;
             padding: 15px;
             transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
         }
 
         .site-card:hover {
-            background-color: #FFD700;
-            color: #1a1a1a;
+            background-color: rgba(255, 215, 0, 0.1);
             transform: scale(1.02);
+        }
+
+        .site-card.temporary {
+            border-color: #FF8C00;
+        }
+
+        .site-card.temporary::before {
+            content: "TEMP";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #FF8C00;
+            color: #000;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            border-radius: 3px;
+            font-weight: bold;
         }
 
         .site-url {
             font-weight: bold;
             margin-bottom: 8px;
             word-break: break-all;
+            color: #FFD700;
+        }
+
+        .site-description {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            font-style: italic;
         }
 
         .site-interval {
@@ -114,11 +172,12 @@
         }
 
         .logs-container {
-            height: 300px;
+            height: 350px;
             overflow-y: auto;
             padding: 10px;
             border: 1px solid #4B3800;
             background-color: #000;
+            border-radius: 4px;
         }
 
         .log-entry {
@@ -126,6 +185,7 @@
             padding: 8px;
             border-left: 3px solid;
             animation: fadeIn 0.3s ease;
+            font-size: 0.9rem;
         }
 
         .log-success {
@@ -139,6 +199,7 @@
 
         .log-info {
             border-left-color: #1E90FF;
+            color: #87CEEB;
         }
 
         .log-timestamp {
@@ -159,129 +220,369 @@
             font-size: 1.1rem;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 10px;
+            margin-top: 15px;
         }
 
-        /* Estilos para dispositivos móveis */
+        .form-grid input {
+            background: #333;
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .form-grid input::placeholder {
+            color: #aaa;
+        }
+
+        .form-grid button {
+            background: #FFD700;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border-radius: 4px;
+        }
+
+        .form-grid button:hover {
+            background: #FFA500;
+        }
+
+        .btn-secondary {
+            background: #4169E1 !important;
+            color: #fff !important;
+        }
+
+        .btn-secondary:hover {
+            background: #1E90FF !important;
+        }
+
+        #form-message {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            min-height: 1.2em;
+        }
+
+        .message-success {
+            color: #32CD32;
+        }
+
+        .message-error {
+            color: #FF4500;
+        }
+
+        .github-info {
+            background: rgba(65, 105, 225, 0.1);
+            border: 1px solid #4169E1;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .github-url {
+            color: #87CEEB;
+            word-break: break-all;
+            margin: 5px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
             .sites-grid {
                 grid-template-columns: 1fr;
             }
+        }
+
+        /* Scrollbar customizada */
+        .logs-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .logs-container::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .logs-container::-webkit-scrollbar-thumb {
+            background: #FFD700;
+            border-radius: 4px;
+        }
+
+        .logs-container::-webkit-scrollbar-thumb:hover {
+            background: #FFA500;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1 class="tokens-title">KEEP-ALIVE MONITOR</h1>
-        </div>
+        <header class="header">
+            <h1 class="tokens-title">⚡ KEEP-ALIVE MONITOR ⚡</h1>
+            <p class="subtitle">Monitoramento automático de serviços via GitHub Config</p>
+        </header>
 
-        <div class="status-box">
-            <div class="status-header">
-                <h2 class="status-title">Status do Serviço</h2>
+        <section class="box">
+            <div class="box-header">
+                <h2 class="box-title">📊 Status do Serviço</h2>
                 <div class="status-indicator">
                     <div class="status-dot status-online"></div>
                     <span>Online</span>
                 </div>
             </div>
 
-            <div class="uptime-display" id="uptime">
-                Tempo ativo: Carregando...
+            <div class="github-info">
+                <strong>🔗 Configuração GitHub:</strong>
+                <div class="github-url" id="github-url">Carregando...</div>
+                <small>Atualização automática a cada <span id="refresh-interval">-</span> segundos</small>
             </div>
 
-            <h3>Sites Monitorados:</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">⏱️ Tempo Ativo</div>
+                    <div class="info-value" id="uptime">Carregando...</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">🌐 Sites Monitorados</div>
+                    <div class="info-value" id="sites-count">0</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">📝 Eventos Registrados</div>
+                    <div class="info-value" id="log-count">0</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="reloadConfig()" class="btn-secondary">🔄 Recarregar Config do GitHub</button>
+            </div>
+        </section>
+
+        <section class="box">
+            <div class="box-header">
+                <h2 class="box-title">🌐 Sites Monitorados</h2>
+            </div>
             <div class="sites-grid" id="sites-list">
-                <!-- Sites serão inseridos via JavaScript -->
+                <div class="empty-state">Carregando sites...</div>
             </div>
-        </div>
-
-        <div class="logs-box">
-            <div class="logs-header">
-                <h2 class="logs-title">Logs de Atividade</h2>
-                <span id="log-count">0 eventos</span>
+        </section>
+        
+        <section class="box">
+            <div class="box-header">
+                <h2 class="box-title">➕ Adicionar Site Temporário</h2>
             </div>
+            <p style="opacity: 0.7; margin-bottom: 10px; font-size: 0.9rem;">
+                ⚠️ Sites adicionados manualmente são temporários e serão substituídos na próxima atualização do GitHub.
+            </p>
+            <form id="add-site-form">
+                <div class="form-grid">
+                    <input type="url" id="site-url" placeholder="https://exemplo.com" required>
+                    <input type="number" id="site-interval" placeholder="Intervalo (seg)" min="30" required>
+                    <button type="submit">Adicionar</button>
+                </div>
+                <div id="form-message"></div>
+            </form>
+        </section>
 
+        <section class="box">
+            <div class="box-header">
+                <h2 class="box-title">📋 Logs de Atividade</h2>
+                <span id="log-count-header">0 eventos</span>
+            </div>
             <div class="logs-container" id="logs">
-                <!-- Logs serão inseridos via JavaScript -->
+                <div class="empty-state">Aguardando eventos...</div>
             </div>
-        </div>
+        </section>
 
-        <div class="footer">
-            <p>© 2025 - Keep-Alive Service Monitor</p>
-        </div>
+        <footer class="footer">
+            <p>© 2025-2026 - Keep-Alive Service Monitor</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Configuração dinâmica via GitHub</p>
+        </footer>
     </div>
 
     <script>
-        // Função para formatar o timestamp
-        function formatTimestamp(timestamp) {
-            return timestamp;
-        }
+        const API_URLS = {
+            logs: '/api/logs',
+            status: '/api/status',
+            addSite: '/api/add_site',
+            reloadConfig: '/api/reload_config'
+        };
 
-        // Função para atualizar os logs
         function updateLogs() {
-            fetch('/api/logs')
+            fetch(API_URLS.logs)
                 .then(response => response.json())
                 .then(data => {
                     const logsContainer = document.getElementById('logs');
-                    logsContainer.innerHTML = '';
                     
-                    // Exibir os logs em ordem reversa (mais recentes primeiro)
+                    if (data.length === 0) {
+                        logsContainer.innerHTML = '<div class="empty-state">Nenhum evento registrado ainda...</div>';
+                        document.getElementById('log-count').textContent = '0';
+                        document.getElementById('log-count-header').textContent = '0 eventos';
+                        return;
+                    }
+
+                    logsContainer.innerHTML = '';
                     data.slice().reverse().forEach(log => {
                         const logEntry = document.createElement('div');
                         logEntry.className = `log-entry log-${log.type}`;
-                        
                         logEntry.innerHTML = `
-                            <span class="log-timestamp">[${formatTimestamp(log.timestamp)}]</span>
+                            <span class="log-timestamp">[${log.timestamp}]</span>
                             <span class="log-url">${log.url}</span> - 
                             <span class="log-status">${log.status}</span>
                         `;
-                        
                         logsContainer.appendChild(logEntry);
                     });
                     
-                    // Atualizar contador de logs
-                    document.getElementById('log-count').textContent = `${data.length} eventos`;
+                    document.getElementById('log-count').textContent = data.length;
+                    document.getElementById('log-count-header').textContent = `${data.length} eventos`;
                 })
-                .catch(error => console.error('Erro ao buscar logs:', error));
+                .catch(error => {
+                    console.error('Erro ao buscar logs:', error);
+                    document.getElementById('logs').innerHTML = '<div class="empty-state">Erro ao carregar logs</div>';
+                });
         }
 
-        // Função para atualizar status
         function updateStatus() {
-            fetch('/api/status')
+            fetch(API_URLS.status)
                 .then(response => response.json())
                 .then(data => {
-                    // Atualizar uptime
-                    document.getElementById('uptime').textContent = `Tempo ativo: ${data.uptime}`;
-                    
-                    // Atualizar sites monitorados
+                    // Atualiza informações gerais
+                    document.getElementById('uptime').textContent = data.uptime;
+                    document.getElementById('github-url').textContent = data.github_config_url || 'Não configurado';
+                    document.getElementById('refresh-interval').textContent = data.config_refresh_interval || '-';
+                    document.getElementById('sites-count').textContent = data.monitored_sites.length;
+
+                    // Atualiza lista de sites
                     const sitesList = document.getElementById('sites-list');
-                    sitesList.innerHTML = '';
                     
+                    if (data.monitored_sites.length === 0) {
+                        sitesList.innerHTML = '<div class="empty-state">Nenhum site sendo monitorado.<br>Configure o arquivo JSON no GitHub.</div>';
+                        return;
+                    }
+
+                    sitesList.innerHTML = '';
                     data.monitored_sites.forEach(site => {
                         const siteCard = document.createElement('div');
-                        siteCard.className = 'site-card';
+                        siteCard.className = site.temporary ? 'site-card temporary' : 'site-card';
                         
-                        siteCard.innerHTML = `
-                            <div class="site-url">${site.url}</div>
-                            <div class="site-interval">Intervalo: ${site.interval} segundos</div>
-                        `;
+                        let html = `<div class="site-url">🌐 ${site.url}</div>`;
                         
+                        if (site.description) {
+                            html += `<div class="site-description">${site.description}</div>`;
+                        }
+                        
+                        html += `<div class="site-interval">⏱️ Intervalo: ${site.interval} segundos</div>`;
+                        
+                        siteCard.innerHTML = html;
                         sitesList.appendChild(siteCard);
                     });
                 })
-                .catch(error => console.error('Erro ao buscar status:', error));
+                .catch(error => {
+                    console.error('Erro ao buscar status:', error);
+                    document.getElementById('sites-list').innerHTML = '<div class="empty-state">Erro ao carregar status</div>';
+                });
+        }
+        
+        // Função para adicionar site
+        document.getElementById('add-site-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const url = document.getElementById('site-url').value;
+            const interval = document.getElementById('site-interval').value;
+            const messageEl = document.getElementById('form-message');
+
+            fetch(API_URLS.addSite, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url, interval: parseInt(interval, 10) })
+            })
+            .then(response => response.json().then(data => ({ ok: response.ok, data })))
+            .then(({ ok, data }) => {
+                messageEl.textContent = data.message;
+                if (ok) {
+                    messageEl.className = 'message-success';
+                    document.getElementById('add-site-form').reset();
+                    updateStatus();
+                } else {
+                    messageEl.className = 'message-error';
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao adicionar site:', error);
+                messageEl.textContent = 'Erro de conexão ao tentar adicionar o site.';
+                messageEl.className = 'message-error';
+            });
+            
+            setTimeout(() => { messageEl.textContent = ''; }, 5000);
+        });
+
+        // Função para recarregar configuração
+        function reloadConfig() {
+            const messageEl = document.getElementById('form-message');
+            messageEl.textContent = '🔄 Recarregando configuração do GitHub...';
+            messageEl.className = 'message-success';
+
+            fetch(API_URLS.reloadConfig, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                messageEl.textContent = '✅ ' + data.message;
+                updateStatus();
+                updateLogs();
+            })
+            .catch(error => {
+                console.error('Erro ao recarregar config:', error);
+                messageEl.textContent = '❌ Erro ao recarregar configuração';
+                messageEl.className = 'message-error';
+            });
+
+            setTimeout(() => { messageEl.textContent = ''; }, 5000);
         }
 
-        // Atualizar logs e status inicialmente
+        // Inicialização
         updateLogs();
         updateStatus();
-        
-        // Configurar atualizações periódicas
-        setInterval(updateLogs, 5000);  // Atualizar logs a cada 5 segundos
-        setInterval(updateStatus, 30000);  // Atualizar status a cada 30 segundos
+        setInterval(updateLogs, 5000);
+        setInterval(updateStatus, 30000);
     </script>
 </body>
 </html>
-    
