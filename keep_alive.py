@@ -193,10 +193,17 @@ def update_monitored_sites_from_github():
         monitored_sites.clear()
 
         # Adiciona novos sites e inicia monitoramento
+        ignored_count = 0
         for domain in domains:
             url = domain.get('url')
             interval = domain.get('interval', system_settings['default_interval'])
             description = domain.get('description', '')
+            stts = str(domain.get('stts', '')).strip().lower()
+
+            if stts == 'pass':
+                ignored_count += 1
+                logger.info(f"Site ignorado (stts=pass): {url} - {description}")
+                continue
 
             if url:
                 site_info = {
@@ -208,7 +215,10 @@ def update_monitored_sites_from_github():
                 start_monitoring_thread(url, interval)
                 logger.info(f"Site adicionado: {url} (intervalo: {interval}s) - {description}")
 
-        add_to_history("Sistema", f"{len(monitored_sites)} sites carregados do GitHub", "info")
+        history_msg = f"{len(monitored_sites)} sites carregados do GitHub"
+        if ignored_count:
+            history_msg += f" ({ignored_count} ignorado{'s' if ignored_count > 1 else ''} por stts=pass)"
+        add_to_history("Sistema", history_msg, "info")
 
 
 def config_refresh_loop():
